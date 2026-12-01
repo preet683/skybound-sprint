@@ -1,4 +1,4 @@
-name: Build Android APK & AAB
+name: Build Signed Release APK & AAB
 
 on:
   push:
@@ -23,17 +23,31 @@ jobs:
         with:
           gradle-version: '8.7'
 
-      - name: Build Debug APK & Release AAB
+      - name: Generate Release Keystore
+        run: |
+          keytool -genkeypair -v -keystore release.jks -keyalg RSA -keysize 2048 -validity 10000 -alias skybound -storepass skybound123 -keypass skybound123 -dname "CN=Skybound Sprint, O=Preet683, C=IN"
+
+      - name: Build Signed Release APK & AAB
         working-directory: skybound-sprint-android
-        run: gradle assembleDebug bundleRelease
+        env:
+          KEYSTORE_PATH: ${{ github.workspace }}/release.jks
+          KEYSTORE_PASSWORD: skybound123
+          KEY_ALIAS: skybound
+          KEY_PASSWORD: skybound123
+        run: gradle assembleRelease bundleRelease
 
       - uses: actions/upload-artifact@v4
         with:
-          name: skybound-sprint-debug-apk
-          path: skybound-sprint-android/app/build/outputs/apk/debug/*.apk
+          name: skybound-sprint-signed-apk
+          path: skybound-sprint-android/app/build/outputs/apk/release/*.apk
 
       - uses: actions/upload-artifact@v4
         with:
-          name: skybound-sprint-release-aab
+          name: skybound-sprint-signed-aab
           path: skybound-sprint-android/app/build/outputs/bundle/release/*.aab
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: skybound-sprint-keystore
+          path: release.jks
           
