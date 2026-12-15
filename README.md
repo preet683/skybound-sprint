@@ -18,3 +18,4 @@ This project packages **Skybound Sprint** (an original 3-lane endless runner wit
 1. In Android Studio, click **Build → Generate Signed Bundle / APK → Android App Bundle (.aab)**.
 2. Create a new upload keystore (back it up safely!) and build the `release` `.aab`.
 3. In [Google Play Console](https://play.google.com/console), create your app, upload the `.aab`, add a Privacy Policy URL (required because the app uses AdMob), complete the Data Safety & Content Rating forms, and submit for review.
+ 
